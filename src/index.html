@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Break Reminder</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFE8EC 50%, #FFF0F3 100%);
+            color: #555;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header .emoji {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 2px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        h1 {
+            font-size: 17px;
+            color: #d4677a;
+            font-weight: 700;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.85);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 16px rgba(255, 182, 193, 0.18);
+            border: 1.5px solid rgba(255, 182, 193, 0.25);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #c97a8a;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        select, input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 182, 193, 0.35);
+            background: #FFF8F9;
+            color: #d4677a;
+            font-size: 13px;
+            outline: none;
+            transition: all 0.25s;
+            font-weight: 500;
+        }
+
+        select:focus, input:focus {
+            border-color: #ff8fa3;
+            box-shadow: 0 0 10px rgba(255, 143, 163, 0.18);
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .toggle-row label {
+            margin-bottom: 0;
+        }
+
+        /* toggle switch */
+        .switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #f0c0cb;
+            border-radius: 24px;
+            transition: 0.3s;
+        }
+
+        .slider::before {
+            content: '';
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        input:checked + .slider {
+            background: linear-gradient(135deg, #ff8fa3, #e8788f);
+        }
+
+        input:checked + .slider::before {
+            transform: translateX(20px);
+        }
+
+        .btn-save {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 28px;
+            background: linear-gradient(135deg, #ff8fa3, #e8788f);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 4px 16px rgba(255, 143, 163, 0.3);
+            margin-top: 4px;
+        }
+
+        .btn-save:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 22px rgba(255, 143, 163, 0.4);
+        }
+
+        .btn-save:active { transform: scale(0.97); }
+
+        .paws {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 13px;
+            opacity: 0.45;
+            letter-spacing: 3px;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #c97a8a;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span class="emoji">😺</span>
+        <h1>Break Reminder</h1>
+    </div>
+
+    <div class="card">
+        <label>Work Interval</label>
+        <select id="interval">
+            <option value="15">15 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="60">60 minutes</option>
+        </select>
+    </div>
+
+    <div class="card">
+        <label>Rest Duration (seconds)</label>
+        <input type="number" id="duration" value="300" min="10" max="3600">
+    </div>
+
+    <div class="card">
+        <label>Unlock Password</label>
+        <input type="text" id="password" value="011014">
+    </div>
+
+    <div class="card">
+        <label>Media Folder</label>
+        <input type="text" id="media-folder" placeholder="%APPDATA%/break-reminder/media">
+        <div class="hint">Put your images/videos here. Supports png, jpg, gif, webp, mp4, webm</div>
+    </div>
+
+    <div class="card">
+        <label>Slideshow Interval (seconds)</label>
+        <input type="number" id="slideshow" value="15" min="3" max="300">
+    </div>
+
+    <div class="card">
+        <div class="toggle-row">
+            <label>Launch on Startup</label>
+            <label class="switch">
+                <input type="checkbox" id="autostart">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <button class="btn-save" id="save-btn">Save & Hide</button>
+
+    <div class="paws">🐾 🐾 🐾 🐾 🐾</div>
+
+    <script type="module" src="./scripts/settings.js"></script>
+</body>
+</html>

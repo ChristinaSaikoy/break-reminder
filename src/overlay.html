@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles/overlay.css">
+</head>
+<body>
+    <div id="overlay-bg"></div>
+
+    <div id="paws-container">
+        <span class="paw">🐾</span>
+        <span class="paw">🐾</span>
+        <span class="paw">🐾</span>
+        <span class="paw">🐾</span>
+        <span class="paw">🐾</span>
+        <span class="paw">🐾</span>
+    </div>
+
+    <div id="overlay-container">
+        <div id="media-container">
+            <video id="character-video" autoplay loop muted playsinline style="display:none;">
+                <source src="" type="video/webm">
+            </video>
+            <img id="character-image" src="" alt="" style="display:none;">
+        </div>
+
+        <div id="message-bubble-wrap">
+            <div id="message-bubble">
+                <p id="rest-message">Take a break, meow~</p>
+                <p id="countdown-display" style="display:none;"></p>
+            </div>
+        </div>
+
+        <div id="password-area">
+            <input type="password" id="password-input"
+                   placeholder="Enter password..."
+                   autocomplete="off">
+            <button id="submit-btn">Unlock</button>
+        </div>
+
+        <div id="error-msg" style="display:none;">Wrong password!</div>
+    </div>
+
+    <script type="module" src="./scripts/overlay.js"></script>
+</body>
+</html>
